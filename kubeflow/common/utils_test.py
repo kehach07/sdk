@@ -85,6 +85,48 @@ def sample_decorated_function() -> None:
             expected_error=ValueError,
             expected_output="Polling interval must be strictly less than timeout",
         ),
+        TestCase(
+            name="timeout is nan",
+            expected_status=SUCCESS,
+            config={"polling_interval": 2, "timeout": float("nan")},
+            expected_error=ValueError,
+            expected_output="Timeout must be a finite number",
+        ),
+        TestCase(
+            name="timeout is positive inf",
+            expected_status=SUCCESS,
+            config={"polling_interval": 2, "timeout": float("inf")},
+            expected_error=ValueError,
+            expected_output="Timeout must be a finite number",
+        ),
+        TestCase(
+            name="timeout is negative inf",
+            expected_status=SUCCESS,
+            config={"polling_interval": 2, "timeout": float("-inf")},
+            expected_error=ValueError,
+            expected_output="Timeout must be a finite number",
+        ),
+        TestCase(
+            name="polling_interval is nan",
+            expected_status=SUCCESS,
+            config={"polling_interval": float("nan"), "timeout": 5},
+            expected_error=ValueError,
+            expected_output="Polling interval must be a finite number",
+        ),
+        TestCase(
+            name="polling_interval is positive inf",
+            expected_status=SUCCESS,
+            config={"polling_interval": float("inf"), "timeout": 5},
+            expected_error=ValueError,
+            expected_output="Polling interval must be a finite number",
+        ),
+        TestCase(
+            name="polling_interval is negative inf",
+            expected_status=SUCCESS,
+            config={"polling_interval": float("-inf"), "timeout": 5},
+            expected_error=ValueError,
+            expected_output="Polling interval must be a finite number",
+        ),
     ],
 )
 def test_validate_wait_for_job_status(test_case):

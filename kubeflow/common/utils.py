@@ -14,6 +14,7 @@
 import ast
 from collections.abc import Callable
 import inspect
+import math
 import os
 import textwrap
 
@@ -51,11 +52,17 @@ def validate_wait_for_job_status(polling_interval: int, timeout: int) -> None:
         timeout: The timeout in seconds.
 
     Raises:
-        ValueError: If polling_interval or timeout are not positive, or if polling_interval
-            is not strictly less than timeout.
+        ValueError: If polling_interval or timeout are not positive finite numbers,
+            or if polling_interval is not strictly less than timeout.
     """
+    if not math.isfinite(timeout):
+        raise ValueError(f"Timeout must be a finite number, got timeout={timeout}")
     if timeout <= 0:
         raise ValueError(f"Timeout must be a positive number, got timeout={timeout}")
+    if not math.isfinite(polling_interval):
+        raise ValueError(
+            f"Polling interval must be a finite number, got polling_interval={polling_interval}"
+        )
     if polling_interval <= 0:
         raise ValueError(
             f"Polling interval must be a positive number, got polling_interval={polling_interval}"

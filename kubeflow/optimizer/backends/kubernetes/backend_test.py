@@ -1013,6 +1013,36 @@ def test_get_best_results(optimizer_backend, test_case):
             expected_error=ValueError,
         ),
         TestCase(
+            name="nan timeout raises ValueError",
+            expected_status=FAILED,
+            config={
+                "name": BASIC_OPTIMIZATION_JOB_NAME,
+                "timeout": float("nan"),
+                "polling_interval": 2,
+            },
+            expected_error=ValueError,
+        ),
+        TestCase(
+            name="inf timeout raises ValueError",
+            expected_status=FAILED,
+            config={
+                "name": BASIC_OPTIMIZATION_JOB_NAME,
+                "timeout": float("inf"),
+                "polling_interval": 2,
+            },
+            expected_error=ValueError,
+        ),
+        TestCase(
+            name="nan polling_interval raises ValueError",
+            expected_status=FAILED,
+            config={
+                "name": BASIC_OPTIMIZATION_JOB_NAME,
+                "timeout": 5,
+                "polling_interval": float("nan"),
+            },
+            expected_error=ValueError,
+        ),
+        TestCase(
             name="job failed when not expected",
             expected_status=FAILED,
             config={
